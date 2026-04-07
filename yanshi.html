@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>全等三角形判定SAS | 尺规作图教学 - 清晰量角器 + 正确圆弧</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eff7ea;
+      font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, '微软雅黑', sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1300px;
+      width: 100%;
+      background: white;
+      border-radius: 36px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      padding: 24px 28px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: #2c4724;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 small {
+      font-size: 0.85rem;
+      background: #e2f0da;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-weight: normal;
+      color: #2a6b2a;
+    }
+
+    .sub {
+      color: #4a6a3b;
+      border-left: 5px solid #8bc34a;
+      padding-left: 16px;
+      margin: 8px 0 20px 0;
+      font-weight: 500;
+    }
+
+    .toggle-area {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .toggle-btn {
+      background: #7cb342;
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background: #689f38;
+      transform: scale(0.97);
+    }
+
+    .view {
+      transition: all 0.3s ease;
+    }
+
+    .hidden-view {
+      display: none;
+    }
+
+    .demo-area {
+      background: #fefef7;
+      border-radius: 28px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      padding: 18px;
+      border: 1px solid #e0e7cf;
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .demo-header h3 {
+      margin: 0;
+      color: #2e5c2e;
+      font-size: 1.4rem;
+    }
+
+    .step-badge {
+      background: #c8e6c9;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #1f4f1f;
+    }
+
+    canvas#demoCanvas {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      display: block;
+      margin: 10px auto;
+      width: 100%;
+      height: auto;
+      border: 1px solid #cbdbb6;
+    }
+
+    .demo-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 18px 0 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #eef2e3;
+      border: none;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      border-radius: 40px;
+      color: #2c5e2c;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    button.primary {
+      background: #7cb342;
+      color: white;
+    }
+
+    button.primary:hover {
+      background: #689f38;
+    }
+
+    button:hover {
+      background: #dce6cf;
+    }
+
+    .step-desc {
+      background: #f4f9ef;
+      padding: 14px 18px;
+      border-radius: 24px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2d4a1e;
+      margin-top: 15px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .student-area {
+      background: #fefaf2;
+      border-radius: 28px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      padding: 18px;
+      border: 1px solid #f0e2c5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .student-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .student-header h3 {
+      margin: 0;
+      color: #b96f0f;
+      font-size: 1.3rem;
+    }
+
+    .condition-card {
+      background: #fff3e0;
+      border-radius: 24px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .condition-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 5px 12px;
+      border-radius: 40px;
+    }
+
+    .condition-item label {
+      font-weight: bold;
+      color: #9b6a2c;
+    }
+
+    .condition-item input {
+      width: 80px;
+      padding: 6px;
+      border-radius: 30px;
+      border: 1px solid #e0cba0;
+      text-align: center;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+      background: #fff6e5;
+      padding: 8px 12px;
+      border-radius: 48px;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 1px solid #e0cba0;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      border-radius: 30px;
+      color: #9b6a2c;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tool-btn.active {
+      background: #ffd966;
+      border-color: #c97e00;
+      color: #5e3a0a;
+    }
+
+    canvas#whiteboardCanvas {
+      background: #fffef7;
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 1px #f0e0bc;
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+      margin-top: 6px;
+      border: 2px solid #f3e2c0;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: #ab8e54;
+      text-align: center;
+    }
+
+    .assist-tools {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      background: #e9dfc7;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>
+      📐 全等三角形的判定 —— 边角边 (SAS)
+      <small>尺规作图 · 平移重合验证</small>
+    </h1>
+    <div class="sub">✏️ 已知两边及其夹角，可以唯一确定一个三角形 → 用尺规作出全等三角形，并平移验证重合</div>
+
+    <div class="toggle-area">
+      <button id="toggleViewBtn" class="toggle-btn">🎨 切换至学生展示区</button>
+    </div>
+
+    <!-- 视图1: 尺规作图示例区 -->
+    <div id="demoView" class="view">
+      <div class="demo-area">
+        <div class="demo-header">
+          <h3>🎬 尺规作图示例 (SAS)</h3>
+          <div class="step-badge" id="stepCounter">步骤 0 / 6</div>
+        </div>
+        <canvas id="demoCanvas" width="650" height="400"
+          style="width:100%; height:auto; max-width:650px; aspect-ratio:650/400"></canvas>
+        <div class="demo-controls">
+          <button id="prevStepBtn">◀ 上一步</button>
+          <button id="nextStepBtn" class="primary">下一步 ▶</button>
+          <button id="resetAnimBtn">🔄 重置</button>
+          <button id="autoPlayBtn">▶ 自动演示</button>
+          <button id="translateBtn" style="background:#ffe0a3;">✨ 平移重合</button>
+        </div>
+        <div class="step-desc" id="stepDescription">
+          📌 点击【下一步】观看尺规作图过程。步骤三使用量角器作角，F点在DE上方。
+        </div>
+      </div>
+    </div>
+
+    <!-- 视图2: 学生上台展示区 -->
+    <div id="studentView" class="view hidden-view">
+      <div class="student-area">
+        <div class="student-header">
+          <h3>✋ 学生上台展示区 | 尺规作图挑战</h3>
+          <span style="font-size:0.7rem; background:#fbe9c3; padding:4px 8px; border-radius:20px;">✏️ 画笔 / 圆规 /
+            量角器</span>
+        </div>
+        <div class="condition-card">
+          <div class="condition-item"><label>📏 边AB (cm)</label><input type="number" id="givenAB" value="5.0"
+              step="0.5"></div>
+          <div class="condition-item"><label>📏 边AC (cm)</label><input type="number" id="givenAC" value="4.2"
+              step="0.5"></div>
+          <div class="condition-item"><label>📐 ∠A (°)</label><input type="number" id="givenAngle" value="58" step="1"
+              min="10" max="170"></div>
+          <button id="updateConditionBtn" class="small-btn" style="background:#d9c48b;">更新任务</button>
+        </div>
+        <div
+          style="background:#fef0d8; border-radius:20px; padding:6px 10px; margin-bottom:6px; font-size:0.8rem; text-align:center;">
+          💡 当前任务: 作出△ABC 使得 AB = <span id="showAB">5.0</span> cm , AC = <span id="showAC">4.2</span> cm , ∠A = <span
+            id="showAng">58</span>°。<br>
+          🧰 下方工具辅助作图(圆规画圆截取长度, 量角器可显示角度)
+        </div>
+        <div class="toolbar">
+          <button id="penTool" class="tool-btn active">✏️ 画笔</button>
+          <button id="lineTool" class="tool-btn">📏 直线</button>
+          <button id="circleTool" class="tool-btn">⚪ 圆规(圆)</button>
+          <button id="eraserTool" class="tool-btn">🧽 橡皮</button>
+          <button id="clearCanvas" class="tool-btn">🗑️ 清空</button>
+          <div
+            style="display:inline-flex; align-items:center; gap:5px; background:white; padding:0 8px; border-radius:30px;">
+            <span>🎨</span><input type="color" id="strokeColor" value="#2c5e2c">
+          </div>
+          <div
+            style="display:inline-flex; align-items:center; gap:5px; background:white; padding:0 8px; border-radius:30px;">
+            <span>📏</span><input type="number" id="lineWidth" value="3" min="1" max="12" step="1" style="width:50px;">
+          </div>
+        </div>
+        <div class="assist-tools">
+          <button id="showProtractorBtn" class="small-btn">📐 显示量角器 (半圆)</button>
+          <button id="drawAngleRayBtn" class="small-btn">🎯 作给定角射线</button>
+          <button id="toggleRulerBtn" class="small-btn">📏 显示/隐藏标尺(cm)</button>
+        </div>
+        <canvas id="whiteboardCanvas" width="550" height="400"
+          style="width:100%; height:auto; aspect-ratio:550/400; background:#fffef7;"></canvas>
+        <div class="footer-note">
+          💡 提示: 双击画板确定顶点，再用“作给定角射线”快速画出指定角；量角器为半圆形，可辅助测量；标尺显示厘米刻度，再次点击消失。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 视图切换
+      const demoView = document.getElementById('demoView');
+      const studentView = document.getElementById('studentView');
+      const toggleBtn = document.getElementById('toggleViewBtn');
+      let showingDemo = true;
+      toggleBtn.addEventListener('click', () => {
+        showingDemo = !showingDemo;
+        if (showingDemo) {
+          demoView.classList.remove('hidden-view');
+          studentView.classList.add('hidden-view');
+          toggleBtn.textContent = '🎨 切换至学生展示区';
+        } else {
+          demoView.classList.add('hidden-view');
+          studentView.classList.remove('hidden-view');
+          toggleBtn.textContent = '📐 切换至尺规示例区';
+        }
+      });
+
+      // ======================= 左侧示例动画 =======================
+      const demoCanvas = document.getElementById('demoCanvas');
+      const ctx = demoCanvas.getContext('2d');
+      demoCanvas.width = 650;
+      demoCanvas.height = 400;
+
+      // 定义三角形ABC，使AB水平，C在AB上方，∠A内部区域明显
+      const A = { x: 80, y: 310 };
+      const B = { x: 250, y: 310 };   // AB = 170px
+      const C = { x: 180, y: 200 };    // AC ≈ 117px, 角A约58度
+
+      function distance(p, q) { return Math.hypot(p.x - q.x, p.y - q.y); }
+      const AB_len = distance(A, B);
+      const AC_len = distance(A, C);
+      const vecAB = { x: B.x - A.x, y: B.y - A.y };
+      const vecAC = { x: C.x - A.x, y: C.y - A.y };
+      const dot = vecAB.x * vecAC.x + vecAB.y * vecAC.y;
+      const magAB = Math.hypot(vecAB.x, vecAB.y);
+      const magAC = Math.hypot(vecAC.x, vecAC.y);
+      const angleA_rad = Math.acos(dot / (magAB * magAC));
+      const angleA_deg = angleA_rad * 180 / Math.PI;
+
+      const pxToCm = 10;
+      const AB_cm = (AB_len / pxToCm).toFixed(1);
+      const AC_cm = (AC_len / pxToCm).toFixed(1);
+
+      // 作图起始点 D (右方)
+      const D = { x: 420, y: 310 };
+      const E = { x: D.x + AB_len, y: D.y };
+      const dirAngle = -angleA_rad;  // 正值，射线向上，F点在DE上方
+      const F = { x: D.x + AC_len * Math.cos(dirAngle), y: D.y + AC_len * Math.sin(dirAngle) };
+
+      let currentStep = 0;
+      const maxStep = 5;
+      let autoInterval = null;
+      let translateAnimationActive = false;
+      let animFrame = null;
+      let translateOffset = 0;
+
+      const stepTexts = [
+        "📌 已知△ABC (灰色) 条件：边AB, 夹角∠A, 边AC。重点标示 AB、AC 和 ∠A (内部圆弧)。",
+        "📍 步骤1：作射线DE (从点D向右作射线)。",
+        "📍 步骤2：以D为圆心，AB长为半径画弧，交射线DE于点E → DE = AB。",
+        "📍 步骤3：使用量角器作∠EDF = ∠BAC (量角器示意)，射线DF向上，F点将在DE上方。",
+        "📍 步骤4：在射线DF上截取DF = AC，确定点F。",
+        "📍 步骤5：连接EF，得到△DEF ≌ △ABC (SAS)。点击【平移重合】验证对应顶点重合。"
+      ];
+
+      function drawBackgroundGrid() {
+        ctx.save(); ctx.strokeStyle = "#e2e0cf"; ctx.lineWidth = 0.6;
+        for (let x = 0; x < demoCanvas.width; x += 25) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, demoCanvas.height); ctx.stroke(); }
+        for (let y = 0; y < demoCanvas.height; y += 25) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(demoCanvas.width, y); ctx.stroke(); }
+        ctx.restore();
+      }
+
+      function drawConditionLabel() {
+        ctx.save();
+        ctx.font = "bold 16px 'Segoe UI'";
+        ctx.fillStyle = "#2c5e2c";
+        ctx.fillText("已知条件：", 20, 45);
+        ctx.font = "14px 'Segoe UI'";
+        ctx.fillStyle = "#c0392b";
+        ctx.fillText(`AB = ${AB_cm} cm`, 20, 75);
+        ctx.fillStyle = "#2980b9";
+        ctx.fillText(`AC = ${AC_cm} cm`, 20, 100);
+        ctx.fillStyle = "#e67e22";
+        ctx.fillText(`∠A = ${angleA_deg.toFixed(1)}°`, 20, 125);
+        ctx.restore();
+      }
+
+      // 绘制三角形ABC，突出AB和AC，角弧在内部
+      function drawTriangleABC(alpha = 0.45) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath();
+        ctx.fillStyle = "#e0f0dd"; ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.strokeStyle = "#e67e22"; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); ctx.strokeStyle = "#2980b9"; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.strokeStyle = "#5b8c5a"; ctx.lineWidth = 1.8; ctx.setLineDash([5, 6]); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = "bold 16px 'Segoe UI'";
+        ctx.fillStyle = "#2d4a1e";
+        ctx.fillText("A", A.x - 12, A.y - 6);
+        ctx.fillText("B", B.x + 5, B.y - 8);
+        ctx.fillText("C", C.x + 8, C.y - 4);
+
+        // 修正后的内部圆弧 (Canvas坐标系: 从AB逆时针到AC，使用 anticlockwise = true)
+        let startAng = Math.atan2(vecAB.y, vecAB.x);
+        let endAng = Math.atan2(vecAC.y, vecAC.x);
+        let arcRadius = Math.min(AB_len, AC_len) / 2.8;
+        ctx.beginPath();
+        // 关键: anticlockwise = true，使得弧线向上弯曲，覆盖内部区域
+        ctx.arc(A.x, A.y, arcRadius, startAng, endAng, true);
+        ctx.fillStyle = "#ffd966aa";
+        ctx.fill();
+        ctx.strokeStyle = "#b8722b";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        // 内部标注
+        let midAngle = startAng + (angleA_rad) / 2;
+        let labelX = A.x + (arcRadius + 8) * Math.cos(midAngle);
+        let labelY = A.y + (arcRadius + 8) * Math.sin(midAngle);
+        ctx.fillStyle = "#b45f1b";
+        ctx.font = "12px";
+        ctx.fillText("∠A", labelX - 8, labelY - 4);
+        ctx.restore();
+      }
+
+      function drawRayDE() { ctx.save(); ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(demoCanvas.width, D.y); ctx.strokeStyle = "#e67e22"; ctx.lineWidth = 2; ctx.setLineDash([8, 6]); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = "#e67e22"; ctx.restore(); }
+      function drawArcToE() { ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, AB_len, 0, Math.PI * 2); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.8; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.fillStyle = "#b45f1b"; ctx.beginPath(); ctx.arc(E.x, E.y, 4, 0, 2 * Math.PI); ctx.fill(); ctx.fillText("E", E.x + 5, E.y - 4); ctx.setLineDash([]); ctx.restore(); }
+      function drawSegmentDE() { ctx.save(); ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(E.x, E.y); ctx.strokeStyle = "#2c6e2c"; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = "#2c6e2c"; ctx.fillText("D", D.x - 12, D.y - 5); ctx.fillText("E", E.x + 5, E.y - 5); ctx.restore(); }
+
+      // 放大版量角器，只显示主要刻度数字（每20度显示）
+      function drawProtractorOnly() {
+        ctx.save();
+        let center = D;
+        let radius = 150;          // 放大半径
+        ctx.beginPath();
+        ctx.arc(center.x, center.y, radius, 0, Math.PI, true);
+        ctx.strokeStyle = "#8e44ad";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#f3e5f5cc";
+        ctx.fill();
+        // 刻度线：每10度一条，每10度显示数字
+        for (let deg = 0; deg <= 180; deg += 10) {
+          let rad = deg * Math.PI / 180;
+          let x1 = center.x + (radius - 8) * Math.cos(rad);
+          let y1 = center.y - (radius - 8) * Math.sin(rad);
+          let x2 = center.x + (radius - 3) * Math.cos(rad);
+          let y2 = center.y - (radius - 3) * Math.sin(rad);
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x1, y1);
+          ctx.strokeStyle = "#6c3483";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          // 每10度显示数字
+          ctx.fillStyle = "#4a235a";
+          ctx.font = "bold 13px 'Segoe UI'";
+          ctx.fillText(deg + "°", x1 - 10, y1 - 7);
+        }
+        ctx.restore();
+      }
+      // 3. 单独绘制射线DF (用于步骤4)
+      function drawRayDFOnly() {
+        ctx.save();
+        let farX = D.x + 180 * Math.cos(dirAngle);
+        let farY = D.y + 180 * Math.sin(dirAngle);
+        ctx.beginPath();
+        ctx.moveTo(D.x, D.y);
+        ctx.lineTo(farX, farY);
+        ctx.strokeStyle = "#e67e22";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#e67e22";
+        ctx.font = "bold 12px";
+        // ctx.fillText("射线 DF (∠EDF)", D.x+55*Math.cos(dirAngle), D.y+50*Math.sin(dirAngle)-8);
+        ctx.restore();
+      }
+
+      function drawArcAndPointF() {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(D.x, D.y, AC_len, dirAngle - 0.3, dirAngle + 0.3, false);
+        ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.8; ctx.setLineDash([5, 7]); ctx.stroke();
+        ctx.fillStyle = "#2e7d32"; ctx.beginPath(); ctx.arc(F.x, F.y, 4, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillText("F", F.x + 5, F.y - 4);
+        ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(F.x, F.y);
+        ctx.strokeStyle = "#2c6e2c"; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawTriangleDEF() {
+        ctx.save();
+        // 绘制三角形DEF
+        ctx.beginPath();
+        ctx.moveTo(D.x, D.y);
+        ctx.lineTo(E.x, E.y);
+        ctx.lineTo(F.x, F.y);
+        ctx.closePath();
+        ctx.fillStyle = "#c6e0b4aa";
+        ctx.fill();
+        ctx.strokeStyle = "#1e7e34";
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        // 标注顶点字母
+        ctx.font = "bold 15px 'Segoe UI'";
+        ctx.fillStyle = "#1e5622";
+        ctx.fillText("D", D.x - 12, D.y - 5);
+        ctx.fillText("E", E.x + 6, E.y - 6);
+        ctx.fillText("F", F.x + 6, F.y - 4);
+
+        // 在右上角添加全等条件标注（带背景框）
+        ctx.font = "bold 14px 'Segoe UI'";
+        ctx.fillStyle = "#2c5e2c";
+        ctx.shadowBlur = 0;
+
+        // 半透明白色背景框
+        ctx.fillStyle = "rgba(255, 255, 240, 0.85)";
+        ctx.fillRect(demoCanvas.width - 180, 30, 170, 100);
+
+        // 文字颜色与已知条件一致
+        ctx.fillStyle = "#2c5e2c";
+        ctx.fillText("全等条件 (SAS):", demoCanvas.width - 170, 55);
+        ctx.font = "13px 'Segoe UI'";
+        ctx.fillStyle = "#c0392b";
+        ctx.fillText("AB = DE", demoCanvas.width - 170, 80);
+        ctx.fillStyle = "#2980b9";
+        ctx.fillText("AC = DF", demoCanvas.width - 170, 100);
+        ctx.fillStyle = "#e67e22";
+        ctx.fillText("∠A = ∠D", demoCanvas.width - 170, 120);
+
+        ctx.restore();
+      }
+
+      function renderDemo() {
+        ctx.clearRect(0, 0, demoCanvas.width, demoCanvas.height);
+        drawBackgroundGrid();
+        drawTriangleABC(0.55);
+        drawConditionLabel();
+
+        if (currentStep >= 1) drawRayDE();
+        if (currentStep === 2) { drawArcToE(); }      // 弧只在步骤2显示
+        if (currentStep >= 2) drawSegmentDE();
+
+        if (currentStep === 3) {
+          // 先画量角器
+          drawProtractorOnly();
+          // 再画射线DF（覆盖在上层）
+          drawRayDFOnly();
+          drawSegmentDE();   // 保持DE线段
+        }
+
+        if (currentStep === 4) {
+          // 不调用 drawProtractorOnly，量角器消失
+          drawRayDFOnly();
+          drawArcAndPointF();
+          drawSegmentDE();
+        }
+        // if(currentStep >= 4) {
+        //     // 不调用 drawProtractorOnly，量角器消失
+        //     drawRayDFOnly();
+        //     // drawArcAndPointF();
+        //     drawSegmentDE();
+        // }
+
+        if (currentStep >= 5) {
+          drawTriangleDEF();
+          drawSegmentDE();
+          // drawArcAndPointF();
+          drawRayDFOnly();
+        }
+
+        document.getElementById('stepCounter').innerText = `步骤 ${currentStep} / ${maxStep}`;
+        document.getElementById('stepDescription').innerHTML = stepTexts[currentStep];
+
+        // 平移动画（保持不变）
+        if (translateAnimationActive && translateOffset < 1) {
+          let dx = (D.x - A.x) * translateOffset;
+          let dy = (D.y - A.y) * translateOffset;
+          ctx.save(); ctx.globalAlpha = 0.7;
+          ctx.beginPath(); ctx.moveTo(A.x + dx, A.y + dy); ctx.lineTo(B.x + dx, B.y + dy); ctx.lineTo(C.x + dx, C.y + dy); ctx.closePath();
+          ctx.fillStyle = "#ffb347aa"; ctx.fill(); ctx.strokeStyle = "#d2691e"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.restore();
+        } else if (translateAnimationActive && translateOffset >= 1) {
+          drawTriangleDEF();
+          ctx.save(); ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(E.x, E.y); ctx.lineTo(F.x, F.y); ctx.closePath(); ctx.strokeStyle = "#ff3333"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+        }
+      }
+
+      function startTranslateAnimation() {
+        if (animFrame) cancelAnimationFrame(animFrame);
+        translateAnimationActive = true;
+        translateOffset = 0;
+        let startTime = null;
+        function animate(timestamp) {
+          if (!startTime) startTime = timestamp;
+          let elapsed = timestamp - startTime;
+          translateOffset = Math.min(1, elapsed / 900);
+          renderDemo();
+          if (translateOffset < 1) animFrame = requestAnimationFrame(animate);
+          else { translateAnimationActive = false; animFrame = null; renderDemo(); }
+        }
+        animFrame = requestAnimationFrame(animate);
+      }
+
+      function setStep(step) { if (autoInterval) clearInterval(autoInterval); currentStep = Math.min(maxStep, Math.max(0, step)); translateAnimationActive = false; if (animFrame) cancelAnimationFrame(animFrame); renderDemo(); }
+      function nextStep() { if (currentStep < maxStep) setStep(currentStep + 1); else setStep(0); }
+      function prevStep() { setStep(currentStep - 1); }
+      function resetAnim() { setStep(0); }
+      function autoPlay() { if (autoInterval) { clearInterval(autoInterval); autoInterval = null; return; } resetAnim(); autoInterval = setInterval(() => { if (currentStep < maxStep) nextStep(); else { clearInterval(autoInterval); autoInterval = null; } }, 2000); }
+
+      document.getElementById('prevStepBtn').addEventListener('click', prevStep);
+      document.getElementById('nextStepBtn').addEventListener('click', nextStep);
+      document.getElementById('resetAnimBtn').addEventListener('click', resetAnim);
+      document.getElementById('autoPlayBtn').addEventListener('click', autoPlay);
+      document.getElementById('translateBtn').addEventListener('click', () => { if (currentStep >= 5) startTranslateAnimation(); else alert("请先完成全部作图步骤(步骤5)后再平移重合"); });
+      setStep(0);
+
+      // ======================= 学生展示区逻辑（持久化绘图 + 可拖拽标尺/量角器） =======================
+      const boardCanvas = document.getElementById('whiteboardCanvas');
+      const boardCtx = boardCanvas.getContext('2d');
+      boardCanvas.width = 550; boardCanvas.height = 400;
+
+      // 绘图状态
+      let drawing = false, startPt = { x: 0, y: 0 }, currentTool = 'pen';
+      let rulerVisible = false;
+      let protractorVisible = false;
+
+      // 控件位置
+      let protractorPos = { x: 120, y: 120 };
+      let rulerPos = { x: 20, y: boardCanvas.height - 20 }; // 标尺基准点（左下角）
+
+      // 拖拽状态
+      let draggingProtractor = false;
+      let dragStart = { x: 0, y: 0 };
+      let draggingRuler = false;
+      let rulerDragStart = { x: 0, y: 0 };
+
+      // 用户绘图缓存（离屏Canvas）
+      let offscreenCanvas = document.createElement('canvas');
+      offscreenCanvas.width = boardCanvas.width;
+      offscreenCanvas.height = boardCanvas.height;
+      let offCtx = offscreenCanvas.getContext('2d');
+
+      // 初始化离屏缓存（空白网格）
+      function initOffscreen() {
+        offCtx.fillStyle = "#fffef7";
+        offCtx.fillRect(0, 0, offscreenCanvas.width, offscreenCanvas.height);
+        offCtx.save();
+        offCtx.strokeStyle = "#ece3cf";
+        offCtx.lineWidth = 0.5;
+        for (let i = 0; i < offscreenCanvas.width; i += 25) {
+          offCtx.beginPath();
+          offCtx.moveTo(i, 0);
+          offCtx.lineTo(i, offscreenCanvas.height);
+          offCtx.stroke();
+          offCtx.beginPath();
+          offCtx.moveTo(0, i);
+          offCtx.lineTo(offscreenCanvas.width, i);
+          offCtx.stroke();
+        }
+        offCtx.restore();
+      }
+      initOffscreen();
+
+      // 将离屏内容绘制到主画板，并叠加控件
+      function redrawFull() {
+        boardCtx.clearRect(0, 0, boardCanvas.width, boardCanvas.height);
+        boardCtx.drawImage(offscreenCanvas, 0, 0);
+        if (rulerVisible) drawRuler();
+        if (protractorVisible) drawProtractorStatic();
+      }
+
+      // 保存当前主画板内容到离屏（不包括控件）
+      function saveToOffscreen() {
+        offCtx.clearRect(0, 0, offscreenCanvas.width, offscreenCanvas.height);
+        offCtx.drawImage(boardCanvas, 0, 0);
+      }
+
+      // 绘图操作后，同步到离屏
+      function syncAfterDraw() {
+        saveToOffscreen();
+        redrawFull(); // 重绘确保控件仍在顶层
+      }
+
+      // 标尺：15cm 日常直尺（可拖动位置）
+      function drawRuler() {
+        boardCtx.save();
+        boardCtx.strokeStyle = "#a57c4c";
+        boardCtx.lineWidth = 1.5;
+        boardCtx.font = "10px 'Segoe UI'";
+        const startX = rulerPos.x;
+        const startY = rulerPos.y;
+        const cmScale = 30;   // 1cm = 20px
+        const totalCm = 15;
+        for (let i = 0; i <= totalCm; i++) {
+          let x = startX + i * cmScale;
+          boardCtx.beginPath();
+          boardCtx.moveTo(x, startY);
+          boardCtx.lineTo(x, startY - 15);
+          boardCtx.stroke();
+          boardCtx.fillText(i + "cm", x - 8, startY + 20);
+          if (i < totalCm) {
+            let midX = startX + (i + 0.5) * cmScale;
+            boardCtx.beginPath();
+            boardCtx.moveTo(midX, startY);
+            boardCtx.lineTo(midX, startY - 8);
+            boardCtx.stroke();
+          }
+        }
+        boardCtx.restore();
+      }
+
+      // 量角器（可拖动位置）【0°在右，180°在左，仅标20°间隔】
+      function drawProtractorStatic() {
+        let cx = protractorPos.x, cy = protractorPos.y, radius = 180;
+        boardCtx.save();
+        boardCtx.globalAlpha = 0.9;
+
+        // 1. 绘制半圆背景（从右0°到左180°，逆时针画弧）
+        boardCtx.beginPath();
+        boardCtx.arc(cx, cy, radius, 0, Math.PI, true);//→ π(左)，标准半圆
+        boardCtx.lineTo(cx, cy);
+        boardCtx.fillStyle = "#fff2df";
+        boardCtx.fill();
+        boardCtx.strokeStyle = "#b87c2e";
+        boardCtx.lineWidth = 2;
+        boardCtx.stroke();
+
+        // 2. 绘制刻度线 + 度数（0°在右，180°在左，仅标20°间隔）
+        for (let ang = 0; ang <= 180; ang += 10) {
+          let rad = ang * Math.PI / 180; // 0→π，对应右→左
+          // 刻度线位置
+          let xTick = cx + (radius - 8) * Math.cos(rad);
+          let yTick = cy - (radius - 8) * Math.sin(rad);
+          let xEnd = cx + (radius - 3) * Math.cos(rad);
+          let yEnd = cy - (radius - 3) * Math.sin(rad);
+
+          // 画所有10°刻度线
+          boardCtx.beginPath();
+          boardCtx.moveTo(xEnd, yEnd);
+          boardCtx.lineTo(xTick, yTick);
+          boardCtx.strokeStyle = "#a0522d";
+          boardCtx.stroke();
+
+          // 仅标注20°间隔的度数（0,10,20...180）
+          if (ang % 20 === 0) {
+            boardCtx.fillStyle = "#8b4513";
+            boardCtx.font = "bold 12px 'Segoe UI'";
+            // 微调文字位置，避免遮挡刻度
+            let offsetX = ang === 0 ? 5 : (ang === 180 ? -25 : -10);
+            boardCtx.fillText(ang + "°", xTick + offsetX, yTick - 5);
+          }
+        }
+
+
+
+        boardCtx.restore();
+      }
+
+      // 判断点是否在量角器区域内
+      function isPointInProtractor(px, py) {
+        let cx = protractorPos.x, cy = protractorPos.y, radius = 80;
+        let dx = px - cx, dy = py - cy;
+        return (dx * dx + dy * dy) <= radius * radius;
+      }
+
+      // 判断点是否在标尺区域内（矩形区域：从rulerPos向右300px，向上20px）
+      function isPointInRuler(px, py) {
+        let startX = rulerPos.x;
+        let startY = rulerPos.y;
+        let width = 15 * 20; // 300px
+        let height = 20;
+        return (px >= startX && px <= startX + width && py >= startY - height && py <= startY);
+      }
+
+      // 获取画板坐标
+      function getCoords(e) {
+        const rect = boardCanvas.getBoundingClientRect();
+        const sx = boardCanvas.width / rect.width;
+        const sy = boardCanvas.height / rect.height;
+        let cx, cy;
+        if (e.touches) {
+          cx = e.touches[0].clientX;
+          cy = e.touches[0].clientY;
+        } else {
+          cx = e.clientX;
+          cy = e.clientY;
+        }
+        let x = (cx - rect.left) * sx;
+        let y = (cy - rect.top) * sy;
+        x = Math.min(Math.max(0, x), boardCanvas.width);
+        y = Math.min(Math.max(0, y), boardCanvas.height);
+        return { x, y };
+      }
+
+      // 绘图动作（直接绘制到主画板，并同步到离屏）
+      function drawAction(x, y, isEnd = false, start = null) {
+        let color = document.getElementById('strokeColor').value;
+        let width = parseInt(document.getElementById('lineWidth').value);
+        boardCtx.save();
+        boardCtx.strokeStyle = color;
+        boardCtx.fillStyle = color;
+        boardCtx.lineWidth = width;
+        boardCtx.lineCap = 'round';
+        if (currentTool === 'pen') {
+          boardCtx.beginPath();
+          boardCtx.moveTo(startPt.x, startPt.y);
+          boardCtx.lineTo(x, y);
+          boardCtx.stroke();
+          startPt = { x, y };
+        } else if (currentTool === 'eraser') {
+          boardCtx.globalCompositeOperation = 'destination-out';
+          boardCtx.beginPath();
+          boardCtx.arc(x, y, width * 1.2, 0, Math.PI * 2);
+          boardCtx.fill();
+          boardCtx.globalCompositeOperation = 'source-over';
+        } else if (currentTool === 'line' && start && isEnd) {
+          boardCtx.beginPath();
+          boardCtx.moveTo(start.x, start.y);
+          boardCtx.lineTo(x, y);
+          boardCtx.stroke();
+        } else if (currentTool === 'circle' && start && isEnd) {
+          let rad = Math.hypot(x - start.x, y - start.y);
+          boardCtx.beginPath();
+          boardCtx.arc(start.x, start.y, rad, 0, Math.PI * 2);
+          boardCtx.stroke();
+        }
+        boardCtx.restore();
+        syncAfterDraw(); // 保存到离屏并重绘控件
+      }
+
+      // 鼠标/触摸事件（处理绘图和拖拽）
+      function onStart(e) {
+        e.preventDefault();
+        let p = getCoords(e);
+        // 优先处理控件拖拽
+        if (protractorVisible && isPointInProtractor(p.x, p.y)) {
+          draggingProtractor = true;
+          dragStart = { x: p.x - protractorPos.x, y: p.y - protractorPos.y };
+          return;
+        }
+        if (rulerVisible && isPointInRuler(p.x, p.y)) {
+          draggingRuler = true;
+          rulerDragStart = { x: p.x - rulerPos.x, y: p.y - rulerPos.y };
+          return;
+        }
+        // 否则开始绘图
+        drawing = true;
+        startPt = p;
+        if (currentTool === 'pen') boardCtx.beginPath();
+        else if (currentTool === 'eraser') {
+          let w = parseInt(document.getElementById('lineWidth').value);
+          boardCtx.save();
+          boardCtx.globalCompositeOperation = 'destination-out';
+          boardCtx.beginPath();
+          boardCtx.arc(p.x, p.y, w * 1.2, 0, Math.PI * 2);
+          boardCtx.fill();
+          boardCtx.restore();
+          syncAfterDraw();
+        }
+      }
+
+      function onMove(e) {
+        if (draggingProtractor) {
+          e.preventDefault();
+          let p = getCoords(e);
+          let newX = p.x - dragStart.x;
+          let newY = p.y - dragStart.y;
+          newX = Math.min(Math.max(20, newX), boardCanvas.width - 20);
+          newY = Math.min(Math.max(20, newY), boardCanvas.height - 20);
+          protractorPos = { x: newX, y: newY };
+          redrawFull();  // 重绘主画板（包括控件）
+          return;
+        }
+        if (draggingRuler) {
+          e.preventDefault();
+          let p = getCoords(e);
+          let newX = p.x - rulerDragStart.x;
+          let newY = p.y - rulerDragStart.y;
+          // 限制标尺不超出边界
+          newX = Math.min(Math.max(0, newX), boardCanvas.width - 300);
+          newY = Math.min(Math.max(20, newY), boardCanvas.height - 5);
+          rulerPos = { x: newX, y: newY };
+          redrawFull();
+          return;
+        }
+        if (!drawing) return;
+        e.preventDefault();
+        let p = getCoords(e);
+        if (currentTool === 'pen') {
+          boardCtx.save();
+          boardCtx.strokeStyle = document.getElementById('strokeColor').value;
+          boardCtx.lineWidth = parseInt(document.getElementById('lineWidth').value);
+          boardCtx.beginPath();
+          boardCtx.moveTo(startPt.x, startPt.y);
+          boardCtx.lineTo(p.x, p.y);
+          boardCtx.stroke();
+          startPt = p;
+          boardCtx.restore();
+          syncAfterDraw();
+        } else if (currentTool === 'eraser') {
+          let w = parseInt(document.getElementById('lineWidth').value);
+          boardCtx.save();
+          boardCtx.globalCompositeOperation = 'destination-out';
+          boardCtx.beginPath();
+          boardCtx.arc(p.x, p.y, w * 1.2, 0, Math.PI * 2);
+          boardCtx.fill();
+          boardCtx.restore();
+          startPt = p;
+          syncAfterDraw();
+        }
+      }
+
+      function onEnd(e) {
+        if (draggingProtractor) {
+          draggingProtractor = false;
+          return;
+        }
+        if (draggingRuler) {
+          draggingRuler = false;
+          return;
+        }
+        if (!drawing) return;
+        e.preventDefault();
+        let p = getCoords(e);
+        if (currentTool === 'line') drawAction(p.x, p.y, true, startPt);
+        else if (currentTool === 'circle') drawAction(p.x, p.y, true, startPt);
+        drawing = false;
+      }
+
+      // 注册事件
+      boardCanvas.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+      boardCanvas.addEventListener('touchstart', onStart);
+      boardCanvas.addEventListener('touchmove', onMove);
+      boardCanvas.addEventListener('touchend', onEnd);
+
+      // 工具切换
+      function setActiveTool(tool) {
+        currentTool = tool;
+        document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tool + 'Tool').classList.add('active');
+      }
+      document.getElementById('penTool').addEventListener('click', () => setActiveTool('pen'));
+      document.getElementById('lineTool').addEventListener('click', () => setActiveTool('line'));
+      document.getElementById('circleTool').addEventListener('click', () => setActiveTool('circle'));
+      document.getElementById('eraserTool').addEventListener('click', () => setActiveTool('eraser'));
+      document.getElementById('clearCanvas').addEventListener('click', () => {
+        offCtx.clearRect(0, 0, offscreenCanvas.width, offscreenCanvas.height);
+        initOffscreen();  // 重置空白网格
+        redrawFull();
+        protractorVisible = false;
+        rulerVisible = false;
+      });
+
+      // 条件更新
+      let givenABcm = 5.0, givenACcm = 4.2, givenAngDeg = 58;
+      function updateStudentUI() {
+        document.getElementById('showAB').innerText = givenABcm;
+        document.getElementById('showAC').innerText = givenACcm;
+        document.getElementById('showAng').innerText = givenAngDeg;
+      }
+      document.getElementById('updateConditionBtn').addEventListener('click', () => {
+        givenABcm = parseFloat(document.getElementById('givenAB').value) || 5.0;
+        givenACcm = parseFloat(document.getElementById('givenAC').value) || 4.2;
+        givenAngDeg = parseInt(document.getElementById('givenAngle').value) || 58;
+        updateStudentUI();
+        alert(`任务已更新: AB=${givenABcm}cm, AC=${givenACcm}cm, ∠A=${givenAngDeg}°。`);
+      });
+      updateStudentUI();
+
+      let lastVertex = null;
+      boardCanvas.addEventListener('dblclick', (e) => {
+        let p = getCoords(e);
+        lastVertex = p;
+        alert(`顶点已记录在 (${Math.round(p.x)}, ${Math.round(p.y)})`);
+      });
+
+      // 作定角射线
+      document.getElementById('drawAngleRayBtn').addEventListener('click', () => {
+        if (!lastVertex) {
+          alert("请先在画板上双击选择一个顶点作为角的顶点！");
+          return;
+        }
+        let baseAngleInput = prompt("请输入底边的方向角度（0°为水平向右，逆时针为正）:", "0");
+        if (baseAngleInput === null) return;
+        let baseAngle = parseFloat(baseAngleInput);
+        if (isNaN(baseAngle)) baseAngle = 0;
+        let rotationInput = prompt("请输入射线需要旋转的角度（逆时针为正，单位度）:", givenAngDeg.toString());
+        if (rotationInput === null) return;
+        let rotation = parseFloat(rotationInput);
+        if (isNaN(rotation)) rotation = givenAngDeg;
+        let totalAngle = baseAngle + rotation;
+        let rad = totalAngle * Math.PI / 180;
+        let len = 120;
+        let endX = lastVertex.x + len * Math.cos(rad);
+        let endY = lastVertex.y - len * Math.sin(rad);
+        boardCtx.beginPath();
+        boardCtx.moveTo(lastVertex.x, lastVertex.y);
+        boardCtx.lineTo(endX, endY);
+        boardCtx.strokeStyle = "#e67e22";
+        boardCtx.lineWidth = 2;
+        boardCtx.stroke();
+        let startRad = baseAngle * Math.PI / 180;
+        let endRad = totalAngle * Math.PI / 180;
+        if (startRad > endRad) { let temp = startRad; startRad = endRad; endRad = temp; }
+        boardCtx.beginPath();
+        boardCtx.arc(lastVertex.x, lastVertex.y, 35, startRad, endRad, false);
+        boardCtx.fillStyle = "#ffd58c80";
+        boardCtx.fill();
+        boardCtx.stroke();
+        boardCtx.fillStyle = "#b45f1b";
+        boardCtx.font = "bold 14px";
+        boardCtx.fillText(`${rotation}°`, lastVertex.x + 20, lastVertex.y - 20);
+        syncAfterDraw();
+      });
+
+      // 显示/隐藏量角器
+      document.getElementById('showProtractorBtn').addEventListener('click', () => {
+        protractorVisible = !protractorVisible;
+        if (!protractorVisible) draggingProtractor = false;
+        redrawFull();
+      });
+      // 显示/隐藏标尺
+      document.getElementById('toggleRulerBtn').addEventListener('click', () => {
+        rulerVisible = !rulerVisible;
+        if (!rulerVisible) draggingRuler = false;
+        redrawFull();
+      });
+
+      // 初始化显示
+      redrawFull();
+    })();
+  </script>
+</body>
+
+</html>
